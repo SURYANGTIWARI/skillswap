@@ -1,0 +1,307 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :root {
+    --bg-canvas: #F7F5F0;
+    --bg-card: #FDFCF9;
+    --bg-subtle: #EFECE4;
+    --border-hairline: #DCD7CC;
+    --text-primary: #18181B;
+    --text-muted: #57534E;
+    --accent-brand: #0B5D51;
+    --accent-brass: #B45309;
+    --foil-a: rgba(11, 93, 81, 0.16);
+    --foil-b: rgba(180, 83, 9, 0.18);
+    --spotlight-tint: rgba(11, 93, 81, 0.08);
+  }
+
+  .dark {
+    --bg-canvas: #111315;
+    --bg-card: #191C1F;
+    --bg-subtle: #202428;
+    --border-hairline: #2A2E33;
+    --text-primary: #F4F1EA;
+    --text-muted: #9CA3AF;
+    --accent-brand: #2DD4BF;
+    --accent-brass: #F59E0B;
+    --foil-a: rgba(45, 212, 191, 0.22);
+    --foil-b: rgba(245, 158, 11, 0.22);
+    --spotlight-tint: rgba(45, 212, 191, 0.10);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Archival Ticket Stub / Embossed Serial Stamp */
+.serial-stamp {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.dark .serial-stamp {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Perforated ticket stub divider */
+.perforated-divider {
+  border-top: 1px dashed var(--border-hairline);
+  position: relative;
+}
+
+/* 3D Z-Space Layering inside Tilt3DCard */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.z-pop-sm {
+  transform: translateZ(14px);
+}
+
+.z-pop-md {
+  transform: translateZ(24px);
+}
+
+.z-pop-lg {
+  transform: translateZ(34px);
+}
+
+/* Shimmer Sweep CTA Micro-Interaction */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, opacity 200ms ease, border-color 200ms ease;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover:not(:disabled)::after {
+  transform: translateX(110%) skewX(-18deg);
+}
+
+.btn-shimmer:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-shimmer:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Animated Corner Brackets */
+.corner-brackets {
+  position: relative;
+}
+
+.corner-bracket {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease, border-color 280ms ease;
+}
+
+.group:hover .corner-bracket-tl {
+  transform: translate(-3px, -3px);
+}
+.group:hover .corner-bracket-tr {
+  transform: translate(3px, -3px);
+}
+.group:hover .corner-bracket-bl {
+  transform: translate(-3px, 3px);
+}
+.group:hover .corner-bracket-br {
+  transform: translate(3px, 3px);
+}
+
+/* Page & Staggered Entrance Animations (GPU-composited translate3d + opacity) */
+@keyframes pageFadeRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-enter {
+  animation: pageFadeRise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes staggerRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.stagger-item {
+  animation: staggerRise 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 3D Perspective Grid Drift */
+@keyframes gridDrift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 48px;
+  }
+}
+
+.perspective-grid-plane {
+  background-image:
+    linear-gradient(to right, rgba(11, 93, 81, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(180, 83, 9, 0.12) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: gridDrift 8s linear infinite;
+}
+
+.dark .perspective-grid-plane {
+  background-image:
+    linear-gradient(to right, rgba(45, 212, 191, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 158, 11, 0.12) 1px, transparent 1px);
+}
+
+/* 3D Gyroscope & Astrolabe Ring Keyframes */
+@keyframes gyroOrbitA {
+  0% {
+    transform: rotateX(64deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(58deg) rotateY(18deg) rotateZ(180deg);
+  }
+  100% {
+    transform: rotateX(64deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes gyroOrbitB {
+  0% {
+    transform: rotateX(-52deg) rotateY(28deg) rotateZ(360deg);
+  }
+  50% {
+    transform: rotateX(-64deg) rotateY(-24deg) rotateZ(180deg);
+  }
+  100% {
+    transform: rotateX(-52deg) rotateY(28deg) rotateZ(0deg);
+  }
+}
+
+@keyframes gyroOrbitC {
+  0% {
+    transform: rotateX(22deg) rotateY(54deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(22deg) rotateY(54deg) rotateZ(360deg);
+  }
+}
+
+@keyframes coinFloatA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(14deg);
+  }
+  50% {
+    transform: translate3d(6px, -16px, 20px) rotateY(180deg) rotateX(-12deg);
+  }
+}
+
+@keyframes coinFloatB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateY(180deg) rotateZ(-8deg);
+  }
+  50% {
+    transform: translate3d(-8px, 14px, 18px) rotateY(360deg) rotateZ(8deg);
+  }
+}
+
+.animate-gyro-a {
+  animation: gyroOrbitA 24s linear infinite;
+}
+
+.animate-gyro-b {
+  animation: gyroOrbitB 30s linear infinite;
+}
+
+.animate-gyro-c {
+  animation: gyroOrbitC 20s linear infinite;
+}
+
+.animate-coin-a {
+  animation: coinFloatA 11s ease-in-out infinite;
+}
+
+.animate-coin-b {
+  animation: coinFloatB 14s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-spin-reverse-slow,
+  .animate-gyro-a,
+  .animate-gyro-b,
+  .animate-gyro-c,
+  .animate-coin-a,
+  .animate-coin-b,
+  .perspective-grid-plane,
+  .page-enter,
+  .stagger-item {
+    animation: none !important;
+  }
+  .btn-shimmer::after {
+    display: none;
+  }
+}
